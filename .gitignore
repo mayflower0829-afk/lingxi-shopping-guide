@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+.env.*
+*.log
+.DS_Store
+_qoder/
+
+# 真实店铺目录：经营数据，不入库；缺失时代码自动回落到 catalog-sample.json
+web/data/catalog.json
+functions/catalog.json
+
+# 平台发布元数据
+*.qoder.site

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>灵犀导购</title>
+  <meta name="description" content="说 IP、品类、预算或送谁，从当前接入店铺的真实在售商品里帮你挑。价格库存以店铺为准。" />
+  <meta property="og:title" content="灵犀导购" />
+  <meta property="og:description" content="说 IP、品类、预算或送谁，从真实在售商品里帮你挑。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="灵犀导购" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#f2f3f5" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#14161c" media="(prefers-color-scheme: dark)" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#thread">跳到对话内容</a>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <h1>灵犀导购</h1>
+      </div>
+      <div class="topbar-right">
+        <select id="store-select" aria-label="切换接入店铺"></select>
+        <span id="mode-badge" class="badge" role="status" aria-label="连接中"></span>
+        <button id="clear" class="icon-btn" type="button" aria-label="清空对话" title="清空对话">✕</button>
+        <button id="theme" class="icon-btn" type="button" aria-label="切换浅色 / 深色主题">◐</button>
+      </div>
+    </header>
+
+    <main class="counter">
+      <section id="welcome" class="welcome">
+        <div id="examples" class="examples" aria-label="试试这样问"></div>
+      </section>
+      <section id="thread" class="thread" aria-live="polite" aria-label="对话记录"></section>
+    </main>
+
+    <section class="petbar" aria-label="店宠小花与小草">
+      <div class="pet-say-row"><div id="pet-say" class="pet-say" hidden></div></div>
+      <div class="pet-nest">
+        <button class="pet-cat" id="pet-hua" type="button" data-cat="hua" aria-label="摸摸小花">
+          <span class="pet-body"><img class="pet-avatar" src="/assets/pet-hua.png" alt=""><span class="pet-zzz" hidden>z z</span></span>
+          <span class="pet-name">小花</span>
+        </button>
+        <button class="pet-cat" id="pet-cao" type="button" data-cat="cao" aria-label="摸摸小草">
+          <span class="pet-body"><img class="pet-avatar" src="/assets/pet-cao.png" alt=""><span class="pet-zzz" hidden>z z</span></span>
+          <span class="pet-name">小草</span>
+        </button>
+        <span class="pet-actions">
+          <button id="pet-feed" class="pet-btn" type="button" aria-label="喂小花">喂</button>
+          <button id="pet-play" class="pet-btn" type="button" aria-label="逗小花">逗</button>
+        </span>
+      </div>
+    </section>
+
+    <footer class="composer-wrap">
+      <form id="composer" class="composer">
+        <textarea id="prompt" name="prompt" rows="1" maxlength="200" autocomplete="off" enterkeyhint="send"
+          placeholder="说 IP、品类、预算或送谁"
+          aria-label="描述你想要的周边"></textarea>
+        <button id="stop" type="button" class="stop-btn" hidden>停止</button>
+        <button id="send" type="submit" class="send-btn">发送</button>
+      </form>
+    </footer>
+  </div>
+  <div id="notice" class="notice" role="status" hidden></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
